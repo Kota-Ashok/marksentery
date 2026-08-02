@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Marks Entry System | Classes 1 - 10</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="light-theme">
+    <div class="app-container no-sidebar">
+        <!-- Main Content Area -->
+        <main class="main-content">
+
+            <!-- Filters & Exam Selector Bar -->
+            <div class="filter-card">
+                <div class="filter-group">
+                    <label for="class-select"><i class="fa-solid fa-chalkboard-user"></i> Select Class</label>
+                    <select id="class-select" class="form-select">
+                        <option value="1">Class 1</option>
+                        <option value="2">Class 2</option>
+                        <option value="3">Class 3</option>
+                        <option value="4">Class 4</option>
+                        <option value="5">Class 5</option>
+                        <option value="6">Class 6</option>
+                        <option value="7">Class 7</option>
+                        <option value="8">Class 8</option>
+                        <option value="9">Class 9</option>
+                        <option value="10">Class 10 (SSC)</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="exam-select"><i class="fa-solid fa-file-pen"></i> Select Assessment / Exam</label>
+                    <select id="exam-select" class="form-select">
+                        <option value="FA1">Formative Assessment 1 (FA1)</option>
+                        <option value="FA2">Formative Assessment 2 (FA2)</option>
+                        <option value="FA3">Formative Assessment 3 (FA3)</option>
+                        <option value="FA4">Formative Assessment 4 (FA4)</option>
+                        <option value="SA1">Summative Assessment 1 (SA1)</option>
+                        <option value="SA2">Summative Assessment 2 (SA2)</option>
+                    </select>
+                </div>
+
+                <div class="filter-group search-group">
+                    <label for="search-student"><i class="fa-solid fa-magnifying-glass"></i> Search Student Name</label>
+                    <div class="search-input-wrapper">
+                        <i class="fa-solid fa-search search-icon"></i>
+                        <input type="text" id="search-student" class="form-input" placeholder="Search by student name...">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Exam Specs Banner Alert -->
+            <div class="exam-rules-banner" id="exam-rules-banner">
+                <div class="rule-icon"><i class="fa-solid fa-circle-info"></i></div>
+                <div class="rule-details" id="rule-details-text">
+                    <!-- Rule description rendered via JS -->
+                </div>
+                <div class="pass-rule-badge">
+                    <i class="fa-solid fa-shield-check"></i> Pass Criteria: <strong>35% Minimum</strong>
+                </div>
+            </div>
+
+            <!-- Dynamic Marks Entry Table Wrapper -->
+            <div class="table-container shadow-card">
+                <div class="table-header-tools">
+                    <div class="table-title">
+                        <h3><i class="fa-solid fa-table-list"></i> Marks Entry Register</h3>
+                        <span class="badge badge-info" id="student-count-badge">0 Students</span>
+                    </div>
+                    <div class="table-quick-hints">
+                        <span class="hint-item"><span class="legend-dot pass-dot"></span> Pass (&ge;35%)</span>
+                        <span class="hint-item"><span class="legend-dot fail-dot"></span> Fail (&lt;35%)</span>
+                    </div>
+                </div>
+
+                <div class="responsive-table-wrapper">
+                    <table class="marks-table" id="marks-entry-table">
+                        <!-- Dynamic Table Content Rendered Here -->
+                    </table>
+                </div>
+            </div>
+
+
+        </main>
+    </div>
+
+    <!-- Add Student Modal -->
+    <div class="modal-overlay" id="add-student-modal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-user-plus"></i> Add New Student</h3>
+                <button class="modal-close" id="close-add-modal"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form id="add-student-form">
+                <div class="modal-body">
+                    <div class="form-field">
+                        <label for="new-student-name">Student Full Name <span class="required">*</span></label>
+                        <input type="text" id="new-student-name" class="form-input" required placeholder="e.g. Ramesh Kumar">
+                    </div>
+                    <div class="form-field">
+                        <label for="new-student-gender">Gender</label>
+                        <select id="new-student-gender" class="form-select">
+                            <option value="M">Male</option>
+                            <option value="F">Female</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline" id="cancel-add-btn">Cancel</button>
+                    <button type="submit" class="btn btn-primary"><i class="fa-solid fa-check"></i> Add Student</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Student Marksheet / Progress Card Modal -->
+    <div class="modal-overlay" id="report-modal">
+        <div class="modal-card modal-lg">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-file-invoice"></i> Student Progress Card</h3>
+                <div class="modal-actions">
+                    <button class="btn btn-secondary" id="print-report-btn">
+                        <i class="fa-solid fa-print"></i> Print Progress Card
+                    </button>
+                    <button class="modal-close" id="close-report-modal"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+            </div>
+            <div class="modal-body printable-area" id="report-card-content">
+                <!-- Dynamic Printable Progress Card Content -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Scripts -->
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
